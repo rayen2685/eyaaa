@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لآية 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:#000;color:#fff;overflow:hidden;height:100dvh;width:100vw;}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity 1s ease;padding:2rem;}
+.screen.active{opacity:1;pointer-events:all;}
+
+/* S0 — شاشة الدخول الأولى */
+#s0{background:#000;}
+.s0-wrap{display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+.s0-emoji{font-size:5rem;animation:float 2.5s ease-in-out infinite;filter:drop-shadow(0 0 30px #e91e8c);}
+.s0-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;text-align:center;color:#fff;text-shadow:0 0 30px rgba(233,30,140,.7);}
+.btn-enter{
+  background:linear-gradient(135deg,#e91e8c,#9b59b6);
+  border:none;color:#fff;font-family:'Cairo',sans-serif;
+  font-size:1.5rem;font-weight:800;padding:1.1rem 3.5rem;
+  border-radius:50px;cursor:pointer;
+  box-shadow:0 0 50px rgba(233,30,140,.8);
+  animation:glow 2s ease-in-out infinite;
+  transition:transform .2s;
+}
+.btn-enter:hover{transform:scale(1.08);}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(233,30,140,.6)}50%{box-shadow:0 0 70px rgba(233,30,140,1)}}
+
+/* S1 */
+#s1{background:radial-gradient(ellipse at center,#1a0533 0%,#060010 70%,#000 100%);}
+.s1-emoji{font-size:4.5rem;animation:float 3s ease-in-out infinite;margin-bottom:1.2rem;filter:drop-shadow(0 0 30px #e91e8c);}
+.s1-title{font-size:clamp(2.5rem,8vw,5.5rem);font-weight:900;text-align:center;background:linear-gradient(135deg,#f9ca24,#f0932b,#e91e8c,#9b59b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pulse 2.5s ease-in-out infinite;margin-bottom:.5rem;line-height:1.2;}
+.s1-sub{font-size:clamp(.9rem,2.5vw,1.3rem);color:rgba(255,255,255,.55);margin-bottom:2.5rem;}
+.btn-open{background:linear-gradient(135deg,#e91e8c,#9b59b6);border:none;color:#fff;font-family:'Cairo',sans-serif;font-size:1.3rem;font-weight:700;padding:.95rem 3rem;border-radius:50px;cursor:pointer;box-shadow:0 0 40px rgba(233,30,140,.7);transition:transform .2s,box-shadow .2s;}
+.btn-open:hover{transform:scale(1.08);box-shadow:0 0 65px rgba(233,30,140,.95);}
+
+/* S2 & S3 */
+#s2,#s3{background:radial-gradient(ellipse at 30% 50%,#0d1b4b 0%,#050d2e 50%,#000 100%);}
+.q-text{font-size:clamp(1.5rem,4.5vw,2.8rem);font-weight:700;text-align:center;max-width:680px;line-height:1.6;color:#fff;text-shadow:0 0 40px rgba(108,52,131,.8);margin-bottom:3rem;}
+.q-small{font-size:.55em;color:rgba(255,255,255,.4);display:block;margin-top:.4rem;}
+.answers{display:flex;gap:2rem;align-items:center;justify-content:center;flex-wrap:wrap;}
+.btn-yes{background:linear-gradient(135deg,#27ae60,#2ecc71);border:none;color:#fff;font-family:'Cairo',sans-serif;font-size:1.4rem;font-weight:800;padding:1rem 3.5rem;border-radius:50px;cursor:pointer;box-shadow:0 0 30px rgba(46,204,113,.6);transition:transform .3s,box-shadow .3s,font-size .3s;}
+.btn-yes:hover{transform:scale(1.1);}
+.btn-no{background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);font-family:'Cairo',sans-serif;font-size:1rem;font-weight:600;padding:.65rem 1.8rem;border-radius:50px;cursor:pointer;border:1px solid rgba(255,255,255,.12);transition:all .18s ease;position:relative;}
+
+/* S4 */
+#s4{background:radial-gradient(ellipse at 50% 20%,#1a0533 0%,#080018 60%,#000 100%);overflow-y:auto;justify-content:flex-start;align-items:center;padding:3rem 1.5rem 6rem;}
+#s4::-webkit-scrollbar{width:4px;}
+#s4::-webkit-scrollbar-thumb{background:rgba(233,30,140,.4);border-radius:2px;}
+.msg-wrap{max-width:720px;width:100%;margin:0 auto;}
+.msg-top{text-align:center;margin-bottom:3rem;}
+.msg-name{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;display:block;background:linear-gradient(135deg,#f9ca24,#e91e8c,#9b59b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pulse 3s ease-in-out infinite;}
+.msg-hearts{font-size:1.8rem;display:block;margin-top:.4rem;animation:float 2.5s ease-in-out infinite;letter-spacing:.3em;}
+.line{font-size:clamp(1.05rem,2.8vw,1.35rem);font-weight:400;line-height:1.95;color:rgba(255,255,255,.9);text-align:center;margin-bottom:.7rem;opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease;padding:0 .5rem;}
+.line.show{opacity:1;transform:translateY(0);}
+.hi{color:#f9ca24;font-weight:700;}.pk{color:#ff6eb4;font-weight:600;}.bl{color:#74b9ff;font-weight:600;}.gr{color:#55efc4;font-weight:600;}
+.sep{text-align:center;font-size:1.5rem;letter-spacing:.4em;margin:1.2rem 0;opacity:0;transition:opacity .75s ease;}
+.sep.show{opacity:1;}
+.big-line{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:900;text-align:center;background:linear-gradient(135deg,#f9ca24,#e91e8c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:.8rem 0;opacity:0;transform:scale(.92);transition:opacity .75s ease,transform .75s ease;}
+.big-line.show{opacity:1;transform:scale(1);}
+.stitch-box{text-align:center;margin:1.5rem 0;opacity:0;transition:opacity .75s ease;}
+.stitch-box.show{opacity:1;}
+.s-emoji{font-size:3rem;animation:float 2.5s ease-in-out infinite;display:inline-block;}
+.final-card{background:linear-gradient(135deg,rgba(108,52,131,.3),rgba(233,30,140,.2));border:1px solid rgba(233,30,140,.4);border-radius:24px;padding:2.2rem 2rem;text-align:center;margin:2rem 0;backdrop-filter:blur(12px);opacity:0;transition:opacity 1s ease;}
+.final-card.show{opacity:1;}
+.card-love{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;color:#f9ca24;display:block;margin-bottom:.5rem;animation:pulse 2s ease-in-out infinite;}
+.card-sub{color:rgba(255,255,255,.75);font-size:1.05rem;margin-top:.4rem;}
+.card-from{color:rgba(255,255,255,.35);font-size:.85rem;margin-top:.8rem;}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 15px rgba(233,30,140,.3))}50%{filter:drop-shadow(0 0 45px rgba(233,30,140,.85))}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<!-- ══ S0: زر الدخول — يحل مشكلة autoplay ══ -->
+<div id="s0" class="screen active">
+  <div class="s0-wrap">
+    <div class="s0-emoji">🎁</div>
+    <p class="s0-title">آية... عندي شيء لكِ 💙</p>
+    <button class="btn-enter" onclick="enter()">افتحي 🌸</button>
+  </div>
+</div>
+
+<!-- ══ S1: مرحبا ══ -->
+<div id="s1" class="screen">
+  <div class="s1-emoji">🌸</div>
+  <h1 class="s1-title">مرحباً آية الصغيرة</h1>
+  <p class="s1-sub">هناك شيء خاص جداً بانتظارك ✨</p>
+  <button class="btn-open" onclick="go('s2')">افتحي هديتك 🎁</button>
+</div>
+
+<!-- ══ S2: سؤال 1 ══ -->
+<div id="s2" class="screen">
+  <p class="q-text">
+    هل جعلتكِ سعيدة؟ 🌸
+    <span class="q-small">فكّري جيداً قبل الإجابة 😊</span>
+  </p>
+  <div class="answers">
+    <button class="btn-no"  id="no1"  onclick="flee('no1','yes1')">لا</button>
+    <button class="btn-yes" id="yes1" onclick="go('s3')">نعم 💙</button>
+  </div>
+</div>
+
+<!-- ══ S3: سؤال 2 ══ -->
+<div id="s3" class="screen">
+  <p class="q-text">
+    هل ستبقين معي للأبد؟ 💙
+    <span class="q-small">الإجابة الصحيحة واضحة 🦊</span>
+  </p>
+  <div class="answers">
+    <button class="btn-no"  id="no2"  onclick="flee('no2','yes2')">لا</button>
+    <button class="btn-yes" id="yes2" onclick="startAll()">بالطبع! 🌸</button>
+  </div>
+</div>
+
+<!-- ══ S4: الرسالة ══ -->
+<div id="s4" class="screen">
+  <div class="msg-wrap">
+    <div class="msg-top">
+      <span class="msg-name">آية 💙</span>
+      <span class="msg-hearts">💜 🌸 ✨ 🌸 💜</span>
+    </div>
+
+    <p class="line" data-d="0"><span class="pk">آية...</span> أنتِ أحن إنسانة تعرّفتُ عليها في حياتي كلها.</p>
+    <p class="line" data-d="300">منذ اليوم الأول عرفتُ أنكِ شخص مختلف عن كل الناس.</p>
+    <p class="line" data-d="600">في عالم كثيراً ما يكون قاسياً — أنتِ كنتِ دائماً الدفء. 🌸</p>
+    <div class="sep" data-d="900">· · · 💜 · · ·</div>
+
+    <p class="line" data-d="1200"><span class="hi">شكراً</span> لأنكِ موجودة. شكراً لكل ابتسامة أهديتِها لي.</p>
+    <p class="line" data-d="1500">شكراً لكل كلمة حنونة، لكل لحظة، لكل مرة كنتِ فيها هناك.</p>
+    <p class="line" data-d="1800">لا تعرفين كم تضيئين حياة من حولكِ فقط بوجودكِ. <span class="pk">💜</span></p>
+    <div class="sep" data-d="2100">· · · 🌸 · · ·</div>
+
+    <p class="line" data-d="2400"><span class="bl">أحبّكِ جداً</span> — وهذه الكلمات الثلاث لا تكفي أبداً.</p>
+    <p class="line" data-d="2700">في أصعب اللحظات، مجرّد أن أعرف أنكِ موجودة يجعل كل شيء أخف.</p>
+    <p class="line" data-d="3000">أتمنى أن نبقى معاً للأبد — أنا وأنتِ، ضد كل شيء. 🤝</p>
+    <div class="sep" data-d="3300">· · · ✨ · · ·</div>
+
+    <p class="line" data-d="3600"><span class="hi">حتى لو كان كل شيء ضدكِ</span> — أنا هنا. لن أترككِ أبداً.</p>
+    <p class="line" data-d="3900">في أي وقت، في أي مكان، في أي ظرف — اتصلي بي وأنا آتي.</p>
+    <p class="line" data-d="4200">وعدي هذا ليس كلاماً — هو شيء أحمله في قلبي كل يوم. 💙</p>
+    <div class="sep" data-d="4500">· · · 💙 · · ·</div>
+
+    <div class="stitch-box" data-d="4800">
+      <span class="s-emoji">💙</span>
+      <span class="s-emoji" style="animation-delay:.3s">🌺</span>
+      <span class="s-emoji" style="animation-delay:.6s">💙</span>
+      <p style="color:rgba(255,255,255,.65);font-size:.95rem;margin-top:.7rem;">مثل ما قال Stitch: <span style="color:#74b9ff;font-style:italic;">"Ohana means family. Nobody gets left behind."</span></p>
+      <p style="color:rgba(255,255,255,.45);font-size:.88rem;margin-top:.35rem;">هكذا أنا معكِ يا آية — لا أترككِ خلفي أبداً. 💙</p>
+    </div>
+    <div class="sep" data-d="5200">· · · 💜 · · ·</div>
+
+    <p class="line" data-d="5500">أنتِ <span class="pk">جميلة</span> من الداخل والخارج — وهذا ليس مجاملة.</p>
+    <p class="line" data-d="5800">طيبتكِ نادرة في هذا الزمن — احتفظي بها دائماً ولا تتغيّري. 🌸</p>
+    <p class="line" data-d="6100"><span class="gr">أريد أن أراكِ سعيدة دائماً</span> — هذا كل ما يتمناه قلبي لكِ.</p>
+    <p class="line" data-d="6400">لأنكِ تستحقين كل الفرح والحب في هذا العالم وأكثر بكثير.</p>
+    <p class="line" data-d="6700">ابتسامتكِ تضيء كل مكان تدخلين إليه — لا تسرقي هذا النور. ✨</p>
+    <div class="sep" data-d="7000">· · · 🌟 · · ·</div>
+
+    <p class="line" data-d="7300">مهما مررتِ به — تذكّري أن هناك شخصاً يدعو لكِ كل يوم.</p>
+    <p class="line" data-d="7600">شخصاً يفخر بكِ ويعتز بصداقتكِ أكثر مما تتخيلين.</p>
+    <p class="line" data-d="7900">هذه الصداقة هي واحدة من أجمل الأشياء التي حدثت لي. 💜</p>
+    <div class="sep" data-d="8200">· · · 💫 · · ·</div>
+
+    <p class="big-line" data-d="8600">أنتِ أفضل إنسانة عرفتُها 💙</p>
+    <p class="big-line" data-d="9000" style="font-size:clamp(1.2rem,3vw,1.8rem)">وهذا الفيديو صُنع لكِ وحدكِ ✨</p>
+
+    <div class="final-card" data-d="9500">
+      <span class="card-love">أحبّكِ جداً يا آية 💜</span>
+      <p class="card-sub">من شخص يعني كل كلمة كتبها هنا 🌸</p>
+      <p class="card-sub" style="margin-top:.4rem">إلى الأبد وأكثر — أنا هنا دائماً 💙</p>
+      <p class="card-from">— هديّتكِ الصغيرة 🎁</p>
+    </div>
+    <div style="height:80px"></div>
+  </div>
+</div>
+
+<audio id="bgm" loop src="zoo.mp3"></audio>
+
+<script>
+// CANVAS
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let CW=cv.width=innerWidth,CH=cv.height=innerHeight;
+addEventListener('resize',()=>{CW=cv.width=innerWidth;CH=cv.height=innerHeight;});
+const SYM=['💜','🌸','✨','💙','🌺','⭐','💫','🌷','💝','🦋'];
+const parts=Array.from({length:65},()=>mkP(true));
+function mkP(init){return{x:Math.random()*CW,y:init?Math.random()*CH:CH+30,vy:-(0.35+Math.random()*1.1),vx:(Math.random()-.5)*.45,sz:13+Math.random()*17,a:.1+Math.random()*.5,sym:SYM[Math.floor(Math.random()*SYM.length)],rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.018,w:Math.random()*Math.PI*2};}
+function animP(){ctx.clearRect(0,0,CW,CH);parts.forEach((p,i)=>{p.w+=.022;p.x+=p.vx+Math.sin(p.w)*.38;p.y+=p.vy;p.rot+=p.rs;if(p.y<-40)Object.assign(parts[i],mkP(false));ctx.save();ctx.globalAlpha=p.a;ctx.font=`${p.sz}px serif`;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillText(p.sym,-p.sz/2,p.sz/2);ctx.restore();});requestAnimationFrame(animP);}
+animP();
+
+// SCREENS
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));requestAnimationFrame(()=>document.getElementById(id).classList.add('active'));}
+
+// ENTER — هذا هو الحل الحقيقي لمشكلة الصوت
+// المتصفح يسمح بتشغيل الصوت فقط بعد تفاعل المستخدم
+// بمجرد ضغط آية على "افتحي" — نبدأ تحميل الصوت
+function enter(){
+  const a=document.getElementById('bgm');
+  // load فقط — لا play بعد
+  a.load();
+  go('s1');
+}
+
+// FLEE
+const hits={};
+function flee(noId,yesId){
+  hits[noId]=(hits[noId]||0)+1;
+  const n=hits[noId],no=document.getElementById(noId),yes=document.getElementById(yesId);
+  const sc=[1.15,1.3,1.5,1.75,2.05][Math.min(n-1,4)];
+  yes.style.transform=`scale(${sc})`;
+  yes.style.boxShadow=`0 0 ${35+n*18}px rgba(46,204,113,.95)`;
+  yes.style.fontSize=`${1.4+n*.12}rem`;
+  if(n>=2){no.style.transform=`translate(${(Math.random()-.5)*260}px,${(Math.random()-.5)*120}px) scale(${Math.max(.2,1-n*.18)})`;no.style.transition='transform .22s ease,opacity .3s';}
+  if(n>=4){no.style.opacity='0';no.style.pointerEvents='none';}
+  const q=document.querySelector('.screen.active .q-text');
+  if(q){q.style.animation='none';q.offsetHeight;q.style.animation='shake .4s ease';}
+}
+
+// START ALL — الأغنية + الرسالة
+function startAll(){
+  go('s4');
+  const a=document.getElementById('bgm');
+  a.currentTime=45;
+  a.volume=0.85;
+  // الآن المستخدم تفاعل → play يعمل بدون مشاكل
+  a.play();
+  setTimeout(revealAll,700);
+}
+
+function revealAll(){
+  document.querySelectorAll('#s4 [data-d]').forEach(el=>{
+    setTimeout(()=>el.classList.add('show'),parseInt(el.dataset.d)||0);
+  });
+}
+
+const st=document.createElement('style');
+st.textContent=`@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}`;
+document.head.appendChild(st);
+</script>
+</body>
+</html>
